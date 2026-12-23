@@ -1,131 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="VOID — Explore technology, science, ideas and the future.">
-<title>VOID — Beyond the Ordinary</title>
+<title>VOID — AI Prompt Universe</title>
 <style>
-:root{--bg:#090909;--panel:#111;--text:#f5f5f5;--muted:#888;--line:#292929;--accent:#fff}
-[data-theme="light"]{--bg:#f5f5f2;--panel:#fff;--text:#111;--muted:#666;--line:#ddd;--accent:#111}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;transition:.25s}button,input{font:inherit}button,a{color:inherit}a{text-decoration:none}
-header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:var(--bg);z-index:10}
-.logo{font-size:25px;font-weight:900;letter-spacing:5px}.logo span{font-size:10px;letter-spacing:2px;color:var(--muted);display:block;margin-top:3px}
-nav{display:flex;gap:25px;align-items:center}nav a{font-size:11px;letter-spacing:1.5px;color:var(--muted);transition:.2s}nav a:hover,nav a.active{color:var(--text)}
-.tools{display:flex;gap:9px;align-items:center}.tool{border:1px solid var(--line);background:transparent;color:var(--text);padding:9px 12px;cursor:pointer;font-size:11px}
-.menu{display:none}
-main{max-width:1400px;margin:auto;padding:0 6%}
-.hero{min-height:610px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero:after{content:"VOID";position:absolute;right:-20px;bottom:-90px;font-size:clamp(180px,32vw,440px);font-weight:900;letter-spacing:-25px;color:var(--text);opacity:.025;pointer-events:none}
-.eyebrow{font-size:11px;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
-h1{font-size:clamp(65px,12vw,150px);letter-spacing:-8px;line-height:.85;margin:30px 0;font-weight:900}
-.hero p{max-width:510px;color:var(--muted);font-size:17px;line-height:1.8}
-.actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}.btn{padding:15px 22px;border:1px solid var(--text);font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;background:var(--text);color:var(--bg)}.btn.secondary{background:transparent;color:var(--text)}
-.section{padding:90px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px;gap:20px}.section-head h2{font-size:clamp(35px,6vw,65px);letter-spacing:-3px;margin:10px 0 0}.section-head p{color:var(--muted);font-size:13px;max-width:330px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);padding:28px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:var(--muted)}.number{font-size:11px;color:var(--muted);letter-spacing:2px}.card h3{font-size:26px;letter-spacing:-1px;margin:35px 0 10px}.card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}.arrow{align-self:flex-end;font-size:22px}
-.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.feature h2{font-size:clamp(38px,6vw,75px);letter-spacing:-4px;margin:15px 0}.feature p{color:var(--muted);line-height:1.9;max-width:600px}.visual{min-height:300px;border:1px solid var(--line);display:grid;place-items:center;background:var(--panel);font-size:100px;font-weight:900;letter-spacing:-10px}
-.searchbox{display:flex;border:1px solid var(--line);max-width:520px;margin:25px 0}.searchbox input{background:transparent;color:var(--text);border:0;padding:16px;outline:0;flex:1;min-width:0}.searchbox button{background:var(--text);color:var(--bg);border:0;padding:0 20px;cursor:pointer}
-.page{display:none;min-height:70vh;padding:80px 0}.page.active{display:block}.page h1{font-size:clamp(55px,10vw,110px)}.page-intro{font-size:19px;line-height:1.8;color:var(--muted);max-width:750px}.about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:55px}.about-box{border:1px solid var(--line);padding:30px;background:var(--panel)}.about-box h3{font-size:22px}.about-box p{color:var(--muted);line-height:1.8;font-size:14px}
-footer{padding:35px 6%;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;letter-spacing:1px}
-[dir=rtl] body{text-align:right}[dir=rtl] h1{letter-spacing:-3px}[dir=rtl] nav{direction:rtl}
-@media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:25px 6%;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.open{display:flex}.menu{display:block}.grid{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.visual{min-height:200px}header{padding:0 4%}}
-@media(max-width:560px){.grid,.about-grid{grid-template-columns:1fr}.hero{min-height:540px}h1{letter-spacing:-5px}.section{padding:65px 0}.section-head{display:block}footer{flex-direction:column}main{padding:0 5%}.tools{gap:5px}.tool{padding:8px}}
+:root{--bg:#090909;--panel:#121212;--text:#f4f4f4;--muted:#888;--line:#292929;--white:#fff}
+[data-theme=light]{--bg:#f5f5f2;--panel:#fff;--text:#111;--muted:#666;--line:#ddd;--white:#111}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:.2s}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{height:75px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-size:24px;font-weight:900;letter-spacing:5px}.logo small{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+nav{display:flex;gap:22px;align-items:center}nav a{color:var(--muted);font-size:11px;letter-spacing:1px;text-decoration:none}nav a:hover{color:var(--text)}
+button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 15px}
+main{max-width:1300px;margin:auto;padding:0 6%}
+.hero{padding:100px 0 75px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:3px;color:var(--muted)}
+h1{font-size:clamp(60px,11vw,125px);line-height:.88;letter-spacing:-7px;margin:25px 0}
+.hero p{max-width:580px;color:var(--muted);line-height:1.8;font-size:16px}
+.search{display:flex;max-width:650px;margin-top:30px;border:1px solid var(--line);background:var(--panel)}
+.search input{flex:1;min-width:0;padding:17px;background:none;border:0;outline:0;color:var(--text)}
+.search button{background:var(--text);color:var(--bg);border:0}
+.section{padding:55px 0}.heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}.heading h2{font-size:35px;letter-spacing:-2px;margin:0}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px}.category{font-size:11px;text-transform:uppercase;letter-spacing:1px}.category.active{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.card{background:var(--panel);border:1px solid var(--line);padding:23px;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--muted)}
+.tag{font-size:10px;color:var(--muted);letter-spacing:2px}.card h3{font-size:22px;margin:22px 0 8px}.card p{font-size:13px;line-height:1.7;color:var(--muted)}
+.card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.card-actions button{font-size:11px}
+.star{font-size:19px;border:0;background:none;padding:5px}.detail{display:none;padding:60px 0;min-height:70vh}.detail.active{display:block}.home.hidden{display:none}
+.detail h2{font-size:clamp(35px,7vw,70px);letter-spacing:-3px}
+.prompt{background:var(--panel);border:1px solid var(--line);padding:25px;white-space:pre-wrap;line-height:1.8;color:var(--text);font-size:15px;margin:25px 0}
+.back{margin-bottom:25px}.empty{color:var(--muted);padding:35px 0}
+.about{border-top:1px solid var(--line);padding:55px 0}.about p{max-width:700px;color:var(--muted);line-height:1.9}
+footer{padding:30px 6%;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:10px;letter-spacing:1px}
+[dir=rtl] body{text-align:right}[dir=rtl] h1{letter-spacing:-3px}
+@media(max-width:800px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.grid{grid-template-columns:1fr}main{padding:0 5%}.hero{padding:75px 0 55px}h1{letter-spacing:-4px}.heading h2{font-size:27px}footer{flex-direction:column;gap:12px}}
 </style>
 </head>
 <body>
 <header>
-<a class="logo" href="#home">VOID<span>BEYOND THE ORDINARY</span></a>
-<nav id="nav">
-<a href="#discover" data-t="discover">DISCOVER</a>
-<a href="#technology" data-t="technology">TECHNOLOGY</a>
-<a href="#science" data-t="science">SCIENCE</a>
-<a href="#culture" data-t="culture">CULTURE</a>
-<a href="#experiments" data-t="experiments">EXPERIMENTS</a>
-<a href="#howami" data-t="howami">HOWAMI</a>
-</nav>
-<div class="tools">
-<button class="tool" id="lang">EN</button>
-<button class="tool" id="theme">☼</button>
-<button class="tool menu" id="menu">☰</button>
-</div>
+<a class="logo" href="#" style="color:inherit;text-decoration:none">VOID<small>AI PROMPT UNIVERSE</small></a>
+<nav><a href="#library" data-i="library">LIBRARY</a><a href="#favorites" data-i="favorites">FAVORITES</a><a href="#howami">HOWAMI</a></nav>
+<div style="display:flex;gap:7px"><button id="language">EN</button><button id="theme">☼</button></div>
 </header>
 <main>
-<div id="home" class="page active">
+<div id="home" class="home">
 <section class="hero">
-<div class="eyebrow" data-t="eyebrow">A SPACE FOR WHAT COMES NEXT</div>
-<h1>BEYOND<br>THE<br>ORDINARY.</h1>
-<p data-t="heroText">A place to explore ideas, discover emerging technologies, question the unknown and look beyond what already exists.</p>
-<div class="actions"><a class="btn" href="#discover" data-t="explore">EXPLORE VOID ↗</a><a class="btn secondary" href="#howami" data-t="about">ABOUT VOID</a></div>
+<div class="eyebrow">ONE IDEA CAN CHANGE EVERYTHING</div>
+<h1>BETTER<br>PROMPTS.<br>BETTER<br>IDEAS.</h1>
+<p data-i="intro">Discover powerful prompts for AI. Create images, videos, websites, stories and much more. Find the right words to bring your ideas to life.</p>
+<div class="search"><input id="search" placeholder="Search prompts, categories..."><button id="searchBtn">SEARCH ↗</button></div>
 </section>
-<section class="section">
-<div class="section-head"><div><div class="eyebrow" data-t="start">START EXPLORING</div><h2 data-t="worlds">Different worlds.<br>One destination.</h2></div><p data-t="worldsText">Explore the subjects shaping our understanding of the world and the possibilities ahead.</p></div>
-<div class="grid">
-<a class="card" href="#technology"><span class="number">01 / 05</span><div><h3 data-t="technology">TECHNOLOGY</h3><p data-t="technologyText">The tools and systems changing tomorrow.</p></div><span class="arrow">↗</span></a>
-<a class="card" href="#science"><span class="number">02 / 05</span><div><h3 data-t="science">SCIENCE</h3><p data-t="scienceText">Understanding the universe, one question at a time.</p></div><span class="arrow">↗</span></a>
-<a class="card" href="#culture"><span class="number">03 / 05</span><div><h3 data-t="culture">CULTURE</h3><p data-t="cultureText">Ideas, creativity and the digital human experience.</p></div><span class="arrow">↗</span></a>
-<a class="card" href="#experiments"><span class="number">04 / 05</span><div><h3 data-t="experiments">EXPERIMENTS</h3><p data-t="experimentsText">Interactive concepts and curious discoveries.</p></div><span class="arrow">↗</span></a>
-<a class="card" href="#discover"><span class="number">05 / 05</span><div><h3 data-t="discover">DISCOVER</h3><p data-t="discoverText">A starting point for ideas worth exploring.</p></div><span class="arrow">↗</span></a>
-<a class="card" href="#howami"><span class="number">∞ / ∞</span><div><h3 data-t="howami">HOWAMI</h3><p data-t="howamiText">The story, purpose and principles behind VOID.</p></div><span class="arrow">↗</span></a>
-</div>
+<section class="section" id="library">
+<div class="heading"><h2 data-i="library">PROMPT LIBRARY</h2><span class="eyebrow" id="count"></span></div>
+<div class="categories" id="categories"></div>
+<div class="grid" id="cards"></div>
 </section>
-<section class="section feature"><div><div class="eyebrow" data-t="question">QUESTION EVERYTHING</div><h2 data-t="curiosity">Curiosity has<br>no boundaries.</h2><p data-t="curiosityText">The future is not a finished destination. It is an open question. VOID exists for people who want to explore that question through knowledge, creativity and discovery.</p><a class="btn secondary" href="#howami" data-t="learn">LEARN ABOUT US ↗</a></div><div class="visual">V.</div></section>
+<section class="about" id="howami">
+<div class="eyebrow">HOWAMI / VOID</div>
+<h2>Beyond the prompt.</h2>
+<p data-i="about">VOID is a creative AI prompt library designed to help people turn ideas into clear instructions and better results. Founded by ZERO and part of ONE-NETWORK.</p>
+<p>FOUNDER — <strong>ZERO</strong></p>
+</section>
 </div>
-<div id="discover" class="page">
-<div class="eyebrow">VOID / 01</div><h1 data-t="discover">DISCOVER</h1><p class="page-intro" data-t="discoverIntro">Follow your curiosity. Explore ideas and connections across different fields.</p>
-<div class="searchbox"><input id="search" placeholder="Search topics..."><button id="searchBtn">↗</button></div>
-<div class="grid" id="results"></div>
-</div>
-<div id="technology" class="page"><div class="eyebrow">VOID / 02</div><h1 data-t="technology">TECHNOLOGY</h1><p class="page-intro" data-t="technologyIntro">Explore the systems, inventions and digital tools transforming how we live, work and connect.</p><div class="grid" id="techCards"></div></div>
-<div id="science" class="page"><div class="eyebrow">VOID / 03</div><h1 data-t="science">SCIENCE</h1><p class="page-intro" data-t="scienceIntro">From the smallest particles to the largest structures in the cosmos, science expands what we know.</p><div class="grid" id="scienceCards"></div></div>
-<div id="culture" class="page"><div class="eyebrow">VOID / 04</div><h1 data-t="culture">CULTURE</h1><p class="page-intro" data-t="cultureIntro">Explore creativity, digital communities, design, media and the ideas shaping modern culture.</p><div class="grid" id="cultureCards"></div></div>
-<div id="experiments" class="page"><div class="eyebrow">VOID / 05</div><h1 data-t="experiments">EXPERIMENTS</h1><p class="page-intro" data-t="experimentsIntro">A playground for concepts, interactive experiences and unexpected ways to explore.</p><div class="grid" id="experimentCards"></div></div>
-<div id="howami" class="page">
-<div class="eyebrow">VOID / THE STORY</div><h1>HOWAMI<span style="color:var(--muted)">?</span></h1>
-<p class="page-intro" data-t="aboutIntro">VOID is an independent digital exploration platform built around curiosity, knowledge and the possibilities of tomorrow.</p>
-<div class="about-box" style="margin-top:25px">
-<div class="number">THE FOUNDER</div>
-<h3>ZERO</h3>
-<p data-t="founderText">VOID was founded by ZERO as part of a vision to build independent digital experiences and explore ideas beyond the ordinary.</p>
-</div>
-<div class="about-box" style="margin-top:25px">
-<div class="number">THE FOUNDER</div>
-<h3>ZERO</h3>
-<p data-t="founderText">VOID was founded by ZERO as part of a vision to build independent digital experiences and explore ideas beyond the ordinary.</p>
-</div>
-<div class="about-grid">
-<div class="about-box"><div class="number">01 / PURPOSE</div><h3 data-t="purpose">Why VOID exists</h3><p data-t="purposeText">To create a space where technology, science, creativity and ideas meet — making exploration accessible and inspiring.</p></div>
-<div class="about-box"><div class="number">02 / VISION</div><h3 data-t="vision">Beyond the ordinary</h3><p data-t="visionText">We believe that better questions lead to new perspectives. VOID is designed to encourage discovery, not limit it.</p></div>
-<div class="about-box"><div class="number">03 / PRINCIPLES</div><h3 data-t="principles">Open exploration</h3><p data-t="principlesText">Curiosity, clarity, creativity and respect for knowledge guide the experience.</p></div>
-<div class="about-box"><div class="number">04 / NETWORK</div><h3 data-t="network">Part of a wider idea</h3><p data-t="networkText">VOID is part of ONE-NETWORK, a growing collection of independent digital projects, each with its own identity and purpose.</p></div>
-</div>
-</div>
+<section class="detail" id="detail">
+<button class="back" id="back">← BACK TO LIBRARY</button>
+<div class="eyebrow" id="detailCategory"></div>
+<h2 id="detailTitle"></h2>
+<p id="detailDescription" style="color:var(--muted);line-height:1.8"></p>
+<div class="prompt" id="detailPrompt"></div>
+<button id="copyDetail">COPY PROMPT ↗</button>
+</section>
 </main>
-<footer><span>VOID © 2026</span><span data-t="footer">BEYOND THE ORDINARY — PART OF ONE-NETWORK</span><a href="#howami">HOWAMI ↗</a></footer>
+<footer><span>VOID © 2026</span><span>PART OF ONE-NETWORK</span><span>FOUNDED BY ZERO</span></footer>
 <script>
-const translations={
-en:{discover:"DISCOVER",technology:"TECHNOLOGY",science:"SCIENCE",culture:"CULTURE",experiments:"EXPERIMENTS",howami:"HOWAMI",eyebrow:"A SPACE FOR WHAT COMES NEXT",heroText:"A place to explore ideas, discover emerging technologies, question the unknown and look beyond what already exists.",explore:"EXPLORE VOID ↗",about:"ABOUT VOID",start:"START EXPLORING",worlds:"Different worlds.<br>One destination.",worldsText:"Explore the subjects shaping our understanding of the world and the possibilities ahead.",technologyText:"The tools and systems changing tomorrow.",scienceText:"Understanding the universe, one question at a time.",cultureText:"Ideas, creativity and the digital human experience.",experimentsText:"Interactive concepts and curious discoveries.",discoverText:"A starting point for ideas worth exploring.",howamiText:"The story, purpose and principles behind VOID.",question:"QUESTION EVERYTHING",curiosity:"Curiosity has<br>no boundaries.",curiosityText:"The future is not a finished destination. It is an open question. VOID exists for people who want to explore that question through knowledge, creativity and discovery.",learn:"LEARN ABOUT US ↗",discoverIntro:"Follow your curiosity. Explore ideas and connections across different fields.",technologyIntro:"Explore the systems, inventions and digital tools transforming how we live, work and connect.",scienceIntro:"From the smallest particles to the largest structures in the cosmos, science expands what we know.",cultureIntro:"Explore creativity, digital communities, design, media and the ideas shaping modern culture.",experimentsIntro:"A playground for concepts, interactive experiences and unexpected ways to explore.",aboutIntro:"VOID is an independent digital exploration platform built around curiosity, knowledge and the possibilities of tomorrow.",founderText:"VOID was founded by ZERO as part of a vision to build independent digital experiences and explore ideas beyond the ordinary.",founderText:"VOID was founded by ZERO as part of a vision to build independent digital experiences and explore ideas beyond the ordinary.",purpose:"Why VOID exists",purposeText:"To create a space where technology, science, creativity and ideas meet — making exploration accessible and inspiring.",vision:"Beyond the ordinary",visionText:"We believe that better questions lead to new perspectives. VOID is designed to encourage discovery, not limit it.",principles:"Open exploration",principlesText:"Curiosity, clarity, creativity and respect for knowledge guide the experience.",network:"Part of a wider idea",networkText:"VOID is part of ONE-NETWORK, a growing collection of independent digital projects, each with its own identity and purpose.",footer:"BEYOND THE ORDINARY — PART OF ONE-NETWORK"},
-ar:{discover:"اكتشف",technology:"التكنولوجيا",science:"العلوم",culture:"الثقافة",experiments:"التجارب",howami:"من نحن",eyebrow:"مساحة لما هو قادم",heroText:"مساحة لاستكشاف الأفكار واكتشاف التقنيات الناشئة والتساؤل حول المجهول والنظر إلى ما وراء الموجود.",explore:"استكشف VOID ↗",about:"عن VOID",start:"ابدأ الاستكشاف",worlds:"عوالم مختلفة.<br>وجهة واحدة.",worldsText:"استكشف المجالات التي تشكل فهمنا للعالم والاحتمالات القادمة.",technologyText:"الأدوات والأنظمة التي تغير المستقبل.",scienceText:"فهم الكون، سؤالًا بعد سؤال.",cultureText:"الأفكار والإبداع والتجربة الإنسانية الرقمية.",experimentsText:"أفكار تفاعلية واكتشافات مثيرة للفضول.",discoverText:"نقطة بداية لأفكار تستحق الاستكشاف.",howamiText:"قصة VOID وهدفها والمبادئ التي تقوم عليها.",question:"تساءل عن كل شيء",curiosity:"الفضول بلا<br>حدود.",curiosityText:"المستقبل ليس وجهة مكتملة، بل سؤال مفتوح. توجد VOID لكل من يريد استكشاف هذا السؤال بالمعرفة والإبداع والاكتشاف.",learn:"اكتشف قصتنا ↗",discoverIntro:"اتبع فضولك واستكشف الأفكار والروابط بين المجالات المختلفة.",technologyIntro:"استكشف الأنظمة والاختراعات والأدوات الرقمية التي تغير طريقة حياتنا وعملنا وتواصلنا.",scienceIntro:"من أصغر الجسيمات إلى أكبر بنى الكون، توسع العلوم حدود معرفتنا.",cultureIntro:"استكشف الإبداع والمجتمعات الرقمية والتصميم والإعلام والأفكار التي تشكل ثقافة العصر.",experimentsIntro:"مساحة للأفكار والتجارب التفاعلية وطرق الاستكشاف غير المتوقعة.",aboutIntro:"VOID منصة رقمية مستقلة للاستكشاف، تقوم على الفضول والمعرفة وإمكانيات الغد.",founderText:"أسّس ZERO مشروع VOID ضمن رؤية لإنشاء تجارب رقمية مستقلة واستكشاف أفكار تتجاوز المألوف.",founderText:"أسّس ZERO مشروع VOID ضمن رؤية لإنشاء تجارب رقمية مستقلة واستكشاف أفكار تتجاوز المألوف.",purpose:"لماذا توجد VOID؟",purposeText:"لإنشاء مساحة تلتقي فيها التكنولوجيا والعلوم والإبداع والأفكار، وجعل الاستكشاف متاحًا وملهمًا.",vision:"ما وراء المألوف",visionText:"نؤمن أن الأسئلة الأفضل تقود إلى وجهات نظر جديدة. صُممت VOID لتشجيع الاكتشاف لا تقييده.",principles:"استكشاف مفتوح",principlesText:"الفضول والوضوح والإبداع واحترام المعرفة هي المبادئ التي توجه التجربة.",network:"جزء من فكرة أكبر",networkText:"VOID جزء من ONE-NETWORK، وهي مجموعة متنامية من المشاريع الرقمية المستقلة، لكل منها هويتها وهدفها الخاص.",footer:"ما وراء المألوف — جزء من ONE-NETWORK"},
-ru:{discover:"ОТКРЫТЬ",technology:"ТЕХНОЛОГИИ",science:"НАУКА",culture:"КУЛЬТУРА",experiments:"ЭКСПЕРИМЕНТЫ",howami:"О НАС",eyebrow:"ПРОСТРАНСТВО БУДУЩЕГО",heroText:"Место для исследования идей, открытия новых технологий, вопросов о неизвестном и выхода за пределы привычного.",explore:"ИССЛЕДОВАТЬ VOID ↗",about:"О ПРОЕКТЕ",start:"НАЧНИТЕ ИССЛЕДОВАТЬ",worlds:"Разные миры.<br>Одна цель.",worldsText:"Исследуйте области, формирующие наше понимание мира и будущих возможностей.",technologyText:"Инструменты и системы, меняющие завтрашний день.",scienceText:"Понимание Вселенной — вопрос за вопросом.",cultureText:"Идеи, творчество и цифровой человеческий опыт.",experimentsText:"Интерактивные концепции и открытия.",discoverText:"Начало пути к идеям, достойным изучения.",howamiText:"История, цель и принципы VOID.",question:"СОМНЕВАЙТЕСЬ ВО ВСЁМ",curiosity:"Любопытство<br>без границ.",curiosityText:"Будущее — не конечная точка, а открытый вопрос. VOID создан для тех, кто хочет исследовать его через знания, творчество и открытия.",learn:"УЗНАТЬ О НАС ↗",discoverIntro:"Следуйте своему любопытству и исследуйте связи между разными областями.",technologyIntro:"Изучайте системы, изобретения и цифровые инструменты, меняющие нашу жизнь и общение.",scienceIntro:"От мельчайших частиц до крупнейших структур космоса — наука расширяет наши знания.",cultureIntro:"Исследуйте творчество, цифровые сообщества, дизайн, медиа и современную культуру.",experimentsIntro:"Пространство для концепций, интерактивного опыта и новых способов исследования.",aboutIntro:"VOID — независимая цифровая платформа для исследований, основанная на любопытстве, знаниях и возможностях будущего.",founderText:"ZERO основал VOID в рамках идеи создания независимых цифровых проектов и исследования необычных идей.",founderText:"ZERO основал VOID в рамках идеи создания независимых цифровых проектов и исследования необычных идей.",purpose:"Зачем существует VOID",purposeText:"Создать пространство, где встречаются технологии, наука, творчество и идеи, делая исследования доступными и вдохновляющими.",vision:"За пределами привычного",visionText:"Мы верим, что правильные вопросы открывают новые перспективы. VOID поощряет открытия, а не ограничивает их.",principles:"Свободное исследование",principlesText:"Любопытство, ясность, творчество и уважение к знаниям — основа нашего подхода.",network:"Часть большой идеи",networkText:"VOID входит в ONE-NETWORK — растущую коллекцию независимых цифровых проектов со своей идентичностью и целью.",footer:"ЗА ПРЕДЕЛАМИ ПРИВЫЧНОГО — ЧАСТЬ ONE-NETWORK"}
-};
-const data={
-technology:[["Artificial Intelligence","How intelligent systems are changing the world."],["Future Interfaces","New ways humans interact with technology."],["Robotics","Machines, automation and intelligent movement."],["Cybersecurity","Understanding safety in a connected world."],["Computing","The foundations of the digital age."],["Future Networks","How global connectivity keeps evolving."]],
-science:[["Space & Cosmos","Exploring galaxies, stars and distant worlds."],["Physics","The rules that shape our universe."],["Biology","The complexity of living systems."],["Earth","Our planet and its changing systems."],["Mathematics","Patterns, logic and the language of nature."],["Research","New questions and scientific discoveries."]],
-culture:[["Digital Art","Creativity in a connected world."],["Design","How thoughtful design shapes experience."],["Digital Society","People, identity and online communities."],["Media","Stories and ideas across new formats."],["Architecture","Spaces, structures and future cities."],["Creative Thinking","New perspectives through imagination."]],
-experiments:[["Idea Lab","A place for unusual questions and concepts."],["Visual Playground","Explore patterns, motion and interaction."],["Logic Room","Small challenges for curious minds."],["Future Scenarios","Imagine possibilities that may shape tomorrow."]]
-};
-const descriptions={en:"Explore this subject and discover new perspectives.",ar:"استكشف هذا المجال واكتشف وجهات نظر جديدة.",ru:"Исследуйте эту тему и откройте новые перспективы."};
-let lang="en";
-function cards(target,items){document.getElementById(target).innerHTML=items.map((x,i)=>`<article class="card"><span class="number">${String(i+1).padStart(2,"0")} / VOID</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div><span class="arrow">↗</span></article>`).join("")}
-function renderCards(){cards("techCards",data.technology);cards("scienceCards",data.science);cards("cultureCards",data.culture);cards("experimentCards",data.experiments);cards("results",[...data.technology,...data.science,...data.culture,...data.experiments])}
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(el=>{let v=translations[l][el.dataset.t];if(v)el.innerHTML=v});document.getElementById("lang").textContent=l.toUpperCase();document.getElementById("search").placeholder=l==="ar"?"ابحث عن موضوع...":l==="ru"?"Поиск тем...":"Search topics..."}
-function route(){let id=location.hash.slice(1)||"home";if(!document.getElementById(id))id="home";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));document.getElementById("nav").classList.remove("open");window.scrollTo(0,0)}
-document.getElementById("lang").onclick=()=>setLang(lang==="en"?"ar":lang==="ar"?"ru":"en");
-document.getElementById("theme").onclick=()=>{let t=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="light"?"☾":"☼"};
-document.getElementById("menu").onclick=()=>document.getElementById("nav").classList.toggle("open");
-function search(){let q=document.getElementById("search").value.toLowerCase();let items=[...data.technology,...data.science,...data.culture,...data.experiments].filter(x=>x.join(" ").toLowerCase().includes(q));cards("results",items)}
-document.getElementById("searchBtn").onclick=search;document.getElementById("search").addEventListener("input",search);
-window.addEventListener("hashchange",route);renderCards();setLang("en");route();
+const prompts=[
+["Cinematic Portrait","IMAGE","Create a cinematic portrait of [SUBJECT], dramatic soft lighting, realistic skin texture, professional photography, subtle film grain, rich shadows, natural colors, 85mm lens, editorial composition. Avoid distorted features and artificial-looking details.","A professional cinematic portrait."],
+["Product Photography","IMAGE","Create premium commercial product photography of [PRODUCT]. Place it on a minimal studio surface, use controlled softbox lighting, realistic reflections, precise material details, elegant composition, clean background, high-end advertising aesthetic.","Premium product photography."],
+["Fantasy World","IMAGE","Design an original fantasy environment featuring [SCENE]. Build a rich atmosphere, believable architecture, detailed landscape, cinematic lighting, coherent perspective, intricate environmental storytelling, and a distinctive visual identity.","Create a fantasy environment."],
+["Anime Character","IMAGE","Design an original anime character named [NAME]. Include a distinctive silhouette, expressive face, carefully designed outfit, cohesive color palette, full-body character sheet, clean linework, detailed accessories and a unique personality.","Original anime character design."],
+["Logo Design","IMAGE","Create a modern minimalist logo for [BRAND], representing [INDUSTRY]. Use a memorable geometric concept, balanced proportions, scalable vector-style shapes, strong visual identity, and a monochrome presentation.","Professional logo concept."],
+["Website Builder","CODING","Act as a senior web designer and frontend developer. Build a complete responsive website for [PROJECT]. Include a clear information architecture, polished visual hierarchy, accessible navigation, mobile layouts, interactive components, and clean maintainable code. Explain how to run it.","Build a responsive website."],
+["Code Reviewer","CODING","Review the following code as an experienced software engineer. Identify bugs, security risks, performance issues and maintainability problems. Explain each finding, then provide a corrected version and tests. Code: [PASTE CODE]","Review and improve code."],
+["Brand Strategy","BUSINESS","Act as a brand strategist. Develop a brand strategy for [BUSINESS]. Define the audience, positioning, brand personality, value proposition, messaging pillars, differentiation and a practical launch direction.","Develop a brand strategy."],
+["Social Media Plan","BUSINESS","Create a 30-day social media content plan for [BRAND] targeting [AUDIENCE]. Include content themes, post concepts, suggested formats, captions, calls to action and a realistic publishing schedule.","Create a content calendar."],
+["Story Writer","WRITING","Write an original engaging story about [IDEA]. Establish a compelling opening, distinctive characters, meaningful conflict, natural dialogue, vivid but concise descriptions and a satisfying ending. Avoid clichés.","Write an original story."],
+["Professional Email","WRITING","Write a clear, professional email about [TOPIC] for [RECIPIENT]. Use a suitable subject, concise paragraphs, respectful tone, specific next steps and a natural closing. Do not invent facts.","Write a professional email."],
+["Study Tutor","STUDY","Act as a patient tutor helping me understand [TOPIC]. Start with the core idea, explain it in simple stages, give a practical example, then ask one question to check understanding. Adapt your explanation to my answers.","Understand a difficult topic."],
+["Research Assistant","STUDY","Help me research [TOPIC]. Separate established facts from uncertain claims, identify important questions, organize the subject into themes, and suggest reliable sources to verify. Never invent citations.","Structure a research project."],
+["Video Concept","VIDEO","Create a detailed short video concept about [SUBJECT]. Include the opening hook, scene-by-scene visual direction, camera movement, transitions, atmosphere, pacing and final shot. Keep the visual style consistent.","Plan an AI video."],
+["Cinematic Motion","VIDEO","Create a cinematic video sequence based on [SCENE]. Describe subject movement, environmental motion, camera behavior, lighting continuity, depth and pacing. Preserve character and scene consistency throughout.","Create a cinematic sequence."],
+["Presentation Designer","WRITING","Create a professional presentation about [TOPIC] for [AUDIENCE]. Plan a strong opening, logical slide sequence, concise key messages, visual suggestions and a clear conclusion.","Create a presentation."]
+];
+const cats=["ALL","IMAGE","VIDEO","WRITING","CODING","BUSINESS","STUDY"];
+let selected="ALL",query="",lang="en",favorites=JSON.parse(localStorage.getItem("void-favs")||"[]");
+const i18n={en:{library:"PROMPT LIBRARY",favorites:"FAVORITES",intro:"Discover powerful prompts for AI. Create images, videos, websites, stories and much more. Find the right words to bring your ideas to life.",about:"VOID is a creative AI prompt library designed to help people turn ideas into clear instructions and better results. Founded by ZERO and part of ONE-NETWORK.",copy:"COPY PROMPT",search:"Search prompts, categories...",empty:"No prompts found. Try another search.",all:"ALL",saved:"SAVED"},ar:{library:"مكتبة البرومبتات",favorites:"المفضلة",intro:"اكتشف برومبتات قوية للذكاء الاصطناعي. أنشئ صورًا وفيديوهات ومواقع وقصصًا وأكثر. اعثر على الكلمات المناسبة لتحويل أفكارك إلى واقع.",about:"VOID مكتبة إبداعية لبرومبتات الذكاء الاصطناعي، تساعد على تحويل الأفكار إلى تعليمات واضحة ونتائج أفضل. أسسها ZERO وهي جزء من ONE-NETWORK.",copy:"انسخ البرومبت",search:"ابحث عن برومبت أو تصنيف...",empty:"لا توجد نتائج. جرب بحثًا آخر.",all:"الكل",saved:"محفوظ"},ru:{library:"БИБЛИОТЕКА ПРОМПТОВ",favorites:"ИЗБРАННОЕ",intro:"Откройте мощные промпты для ИИ. Создавайте изображения, видео, сайты, истории и многое другое.",about:"VOID — творческая библиотека промптов для ИИ, помогающая превращать идеи в понятные инструкции и лучшие результаты. Основатель ZERO. Часть ONE-NETWORK.",copy:"КОПИРОВАТЬ",search:"Поиск промптов и категорий...",empty:"Ничего не найдено. Попробуйте другой запрос.",all:"ВСЕ",saved:"СОХРАНЕНО"}};
+function t(k){return i18n[lang][k]||i18n.en[k]||k}
+function renderCategories(){document.getElementById("categories").innerHTML=cats.map(c=>`<button class="category ${selected===c?"active":""}" data-cat="${c}">${c==="ALL"?t("all"):c}</button>`).join("");document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{selected=b.dataset.cat;renderCategories();render()})}
+function render(){let list=prompts.map((p,id)=>({...{p,id}})).filter(x=>(selected==="ALL"||x.p[1]===selected)&&(!location.hash.includes("favorites")||favorites.includes(x.id))&&x.p.join(" ").toLowerCase().includes(query));document.getElementById("count").textContent=list.length+" PROMPTS";document.getElementById("cards").innerHTML=list.length?list.map(({p,id})=>`<article class="card"><div><span class="tag">${p[1]} / VOID-${String(id+1).padStart(3,"0")}</span><h3>${p[0]}</h3><p>${p[3]}</p></div><div class="card-actions"><button onclick="openPrompt(${id})">VIEW PROMPT ↗</button><button class="star" onclick="toggleFav(event,${id})">${favorites.includes(id)?"★":"☆"}</button></div></article>`).join(""):`<p class="empty">${t("empty")}</p>`}
+function openPrompt(id){let p=prompts[id];document.getElementById("home").classList.add("hidden");document.getElementById("detail").classList.add("active");document.getElementById("detailCategory").textContent=p[1];document.getElementById("detailTitle").textContent=p[0];document.getElementById("detailDescription").textContent=p[3];document.getElementById("detailPrompt").textContent=p[2];document.getElementById("copyDetail").onclick=()=>copy(p[2]);location.hash="prompt-"+id}
+function toggleFav(e,id){e.stopPropagation();favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("void-favs",JSON.stringify(favorites));render()}
+function copy(text){navigator.clipboard.writeText(text).then(()=>{let b=document.getElementById("copyDetail");b.textContent=lang==="ar"?"تم النسخ ✓":"COPIED ✓";setTimeout(()=>b.textContent=t("copy")+" ↗",1600)}).catch(()=>alert("Please allow clipboard access."))}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.getElementById("language").textContent=l.toUpperCase();document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));document.querySelector("#search").placeholder=t("search");document.getElementById("searchBtn").textContent=l==="ar"?"بحث ↗":"SEARCH ↗";renderCategories();render()}
+document.getElementById("language").onclick=()=>setLang(lang==="en"?"ar":lang==="ar"?"ru":"en");
+document.getElementById("theme").onclick=()=>{let light=document.documentElement.dataset.theme!=="light";document.documentElement.dataset.theme=light?"light":"dark";document.getElementById("theme").textContent=light?"☾":"☼"};
+document.getElementById("search").oninput=e=>{query=e.target.value.toLowerCase();render()};
+document.getElementById("searchBtn").onclick=()=>{query=document.getElementById("search").value.toLowerCase();render()};
+document.getElementById("back").onclick=()=>{document.getElementById("detail").classList.remove("active");document.getElementById("home").classList.remove("hidden");location.hash="library";render()};
+document.querySelector('a[href="#favorites"]').onclick=()=>{selected="ALL";renderCategories();render()};
+window.addEventListener("hashchange",()=>{if(location.hash==="#favorites"){document.getElementById("home").classList.remove("hidden");document.getElementById("detail").classList.remove("active");render()}});
+renderCategories();render();
 </script>
 </body>
 </html>
