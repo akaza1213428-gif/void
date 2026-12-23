@@ -2,56 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<title>VOID — Beyond the ordinary.</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="VOID — Explore technology, science, ideas and the future.">
+<title>VOID — Beyond the Ordinary</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh}
-header{height:85px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202020}
-.logo{font-size:27px;font-weight:900;letter-spacing:8px}
-nav{display:flex;gap:30px}
-nav a{color:#999;text-decoration:none;font-size:13px}
-nav a:hover{color:white}
-.lang{background:none;color:white;border:1px solid #333;padding:9px 13px;cursor:pointer}
-main{min-height:75vh;display:flex;flex-direction:column;justify-content:center;padding:9%;position:relative;overflow:hidden}
-.eyebrow{color:#777;letter-spacing:5px;font-size:11px;margin-bottom:30px}
-h1{font-size:clamp(65px,13vw,160px);letter-spacing:-8px;line-height:.9;font-weight:900}
-h1 span{color:#555}
-.desc{color:#999;font-size:17px;margin-top:35px;letter-spacing:1px}
-.line{width:65px;height:2px;background:white;margin-top:35px}
-footer{border-top:1px solid #202020;padding:25px 7%;color:#666;font-size:11px;display:flex;justify-content:space-between}
-@media(max-width:600px){header{padding:0 5%}nav{gap:12px}nav a{font-size:11px}h1{letter-spacing:-4px}main{padding:12% 7%}}
+:root{--bg:#090909;--panel:#111;--text:#f5f5f5;--muted:#888;--line:#292929;--accent:#fff}
+[data-theme="light"]{--bg:#f5f5f2;--panel:#fff;--text:#111;--muted:#666;--line:#ddd;--accent:#111}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;transition:.25s}button,input{font:inherit}button,a{color:inherit}a{text-decoration:none}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:var(--bg);z-index:10}
+.logo{font-size:25px;font-weight:900;letter-spacing:5px}.logo span{font-size:10px;letter-spacing:2px;color:var(--muted);display:block;margin-top:3px}
+nav{display:flex;gap:25px;align-items:center}nav a{font-size:11px;letter-spacing:1.5px;color:var(--muted);transition:.2s}nav a:hover,nav a.active{color:var(--text)}
+.tools{display:flex;gap:9px;align-items:center}.tool{border:1px solid var(--line);background:transparent;color:var(--text);padding:9px 12px;cursor:pointer;font-size:11px}
+.menu{display:none}
+main{max-width:1400px;margin:auto;padding:0 6%}
+.hero{min-height:610px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.hero:after{content:"VOID";position:absolute;right:-20px;bottom:-90px;font-size:clamp(180px,32vw,440px);font-weight:900;letter-spacing:-25px;color:var(--text);opacity:.025;pointer-events:none}
+.eyebrow{font-size:11px;letter-spacing:4px;color:var(--muted);text-transform:uppercase}
+h1{font-size:clamp(65px,12vw,150px);letter-spacing:-8px;line-height:.85;margin:30px 0;font-weight:900}
+.hero p{max-width:510px;color:var(--muted);font-size:17px;line-height:1.8}
+.actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}.btn{padding:15px 22px;border:1px solid var(--text);font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;background:var(--text);color:var(--bg)}.btn.secondary{background:transparent;color:var(--text)}
+.section{padding:90px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px;gap:20px}.section-head h2{font-size:clamp(35px,6vw,65px);letter-spacing:-3px;margin:10px 0 0}.section-head p{color:var(--muted);font-size:13px;max-width:330px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:var(--panel);border:1px solid var(--line);padding:28px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;transition:.25s;cursor:pointer}.card:hover{transform:translateY(-5px);border-color:var(--muted)}.number{font-size:11px;color:var(--muted);letter-spacing:2px}.card h3{font-size:26px;letter-spacing:-1px;margin:35px 0 10px}.card p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}.arrow{align-self:flex-end;font-size:22px}
+.feature{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.feature h2{font-size:clamp(38px,6vw,75px);letter-spacing:-4px;margin:15px 0}.feature p{color:var(--muted);line-height:1.9;max-width:600px}.visual{min-height:300px;border:1px solid var(--line);display:grid;place-items:center;background:var(--panel);font-size:100px;font-weight:900;letter-spacing:-10px}
+.searchbox{display:flex;border:1px solid var(--line);max-width:520px;margin:25px 0}.searchbox input{background:transparent;color:var(--text);border:0;padding:16px;outline:0;flex:1;min-width:0}.searchbox button{background:var(--text);color:var(--bg);border:0;padding:0 20px;cursor:pointer}
+.page{display:none;min-height:70vh;padding:80px 0}.page.active{display:block}.page h1{font-size:clamp(55px,10vw,110px)}.page-intro{font-size:19px;line-height:1.8;color:var(--muted);max-width:750px}.about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:55px}.about-box{border:1px solid var(--line);padding:30px;background:var(--panel)}.about-box h3{font-size:22px}.about-box p{color:var(--muted);line-height:1.8;font-size:14px}
+footer{padding:35px 6%;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;letter-spacing:1px}
+[dir=rtl] body{text-align:right}[dir=rtl] h1{letter-spacing:-3px}[dir=rtl] nav{direction:rtl}
+@media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:var(--bg);padding:25px 6%;border-bottom:1px solid var(--line);flex-wrap:wrap}nav.open{display:flex}.menu{display:block}.grid{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.visual{min-height:200px}header{padding:0 4%}}
+@media(max-width:560px){.grid,.about-grid{grid-template-columns:1fr}.hero{min-height:540px}h1{letter-spacing:-5px}.section{padding:65px 0}.section-head{display:block}footer{flex-direction:column}main{padding:0 5%}.tools{gap:5px}.tool{padding:8px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">VOID</div>
-<nav><a href="#home" data-i="home">Home</a><a href="howami.html" data-i="about">HOWAMI</a></nav>
-<button class="lang" id="lang">EN</button>
+<a class="logo" href="#home">VOID<span>BEYOND THE ORDINARY</span></a>
+<nav id="nav">
+<a href="#discover" data-t="discover">DISCOVER</a>
+<a href="#technology" data-t="technology">TECHNOLOGY</a>
+<a href="#science" data-t="science">SCIENCE</a>
+<a href="#culture" data-t="culture">CULTURE</a>
+<a href="#experiments" data-t="experiments">EXPERIMENTS</a>
+<a href="#howami" data-t="howami">HOWAMI</a>
+</nav>
+<div class="tools">
+<button class="tool" id="lang">EN</button>
+<button class="tool" id="theme">☼</button>
+<button class="tool menu" id="menu">☰</button>
+</div>
 </header>
-<main id="home">
-<div class="eyebrow" data-i="eyebrow">A NEW DIGITAL DIMENSION</div>
-<h1>BEYOND<br><span>THE</span> ORDINARY.</h1>
-<p class="desc" data-i="desc">Discover what lies beyond the ordinary.</p>
-<div class="line"></div>
+<main>
+<div id="home" class="page active">
+<section class="hero">
+<div class="eyebrow" data-t="eyebrow">A SPACE FOR WHAT COMES NEXT</div>
+<h1>BEYOND<br>THE<br>ORDINARY.</h1>
+<p data-t="heroText">A place to explore ideas, discover emerging technologies, question the unknown and look beyond what already exists.</p>
+<div class="actions"><a class="btn" href="#discover" data-t="explore">EXPLORE VOID ↗</a><a class="btn secondary" href="#howami" data-t="about">ABOUT VOID</a></div>
+</section>
+<section class="section">
+<div class="section-head"><div><div class="eyebrow" data-t="start">START EXPLORING</div><h2 data-t="worlds">Different worlds.<br>One destination.</h2></div><p data-t="worldsText">Explore the subjects shaping our understanding of the world and the possibilities ahead.</p></div>
+<div class="grid">
+<a class="card" href="#technology"><span class="number">01 / 05</span><div><h3 data-t="technology">TECHNOLOGY</h3><p data-t="technologyText">The tools and systems changing tomorrow.</p></div><span class="arrow">↗</span></a>
+<a class="card" href="#science"><span class="number">02 / 05</span><div><h3 data-t="science">SCIENCE</h3><p data-t="scienceText">Understanding the universe, one question at a time.</p></div><span class="arrow">↗</span></a>
+<a class="card" href="#culture"><span class="number">03 / 05</span><div><h3 data-t="culture">CULTURE</h3><p data-t="cultureText">Ideas, creativity and the digital human experience.</p></div><span class="arrow">↗</span></a>
+<a class="card" href="#experiments"><span class="number">04 / 05</span><div><h3 data-t="experiments">EXPERIMENTS</h3><p data-t="experimentsText">Interactive concepts and curious discoveries.</p></div><span class="arrow">↗</span></a>
+<a class="card" href="#discover"><span class="number">05 / 05</span><div><h3 data-t="discover">DISCOVER</h3><p data-t="discoverText">A starting point for ideas worth exploring.</p></div><span class="arrow">↗</span></a>
+<a class="card" href="#howami"><span class="number">∞ / ∞</span><div><h3 data-t="howami">HOWAMI</h3><p data-t="howamiText">The story, purpose and principles behind VOID.</p></div><span class="arrow">↗</span></a>
+</div>
+</section>
+<section class="section feature"><div><div class="eyebrow" data-t="question">QUESTION EVERYTHING</div><h2 data-t="curiosity">Curiosity has<br>no boundaries.</h2><p data-t="curiosityText">The future is not a finished destination. It is an open question. VOID exists for people who want to explore that question through knowledge, creativity and discovery.</p><a class="btn secondary" href="#howami" data-t="learn">LEARN ABOUT US ↗</a></div><div class="visual">V.</div></section>
+</div>
+<div id="discover" class="page">
+<div class="eyebrow">VOID / 01</div><h1 data-t="discover">DISCOVER</h1><p class="page-intro" data-t="discoverIntro">Follow your curiosity. Explore ideas and connections across different fields.</p>
+<div class="searchbox"><input id="search" placeholder="Search topics..."><button id="searchBtn">↗</button></div>
+<div class="grid" id="results"></div>
+</div>
+<div id="technology" class="page"><div class="eyebrow">VOID / 02</div><h1 data-t="technology">TECHNOLOGY</h1><p class="page-intro" data-t="technologyIntro">Explore the systems, inventions and digital tools transforming how we live, work and connect.</p><div class="grid" id="techCards"></div></div>
+<div id="science" class="page"><div class="eyebrow">VOID / 03</div><h1 data-t="science">SCIENCE</h1><p class="page-intro" data-t="scienceIntro">From the smallest particles to the largest structures in the cosmos, science expands what we know.</p><div class="grid" id="scienceCards"></div></div>
+<div id="culture" class="page"><div class="eyebrow">VOID / 04</div><h1 data-t="culture">CULTURE</h1><p class="page-intro" data-t="cultureIntro">Explore creativity, digital communities, design, media and the ideas shaping modern culture.</p><div class="grid" id="cultureCards"></div></div>
+<div id="experiments" class="page"><div class="eyebrow">VOID / 05</div><h1 data-t="experiments">EXPERIMENTS</h1><p class="page-intro" data-t="experimentsIntro">A playground for concepts, interactive experiences and unexpected ways to explore.</p><div class="grid" id="experimentCards"></div></div>
+<div id="howami" class="page">
+<div class="eyebrow">VOID / THE STORY</div><h1>HOWAMI<span style="color:var(--muted)">?</span></h1>
+<p class="page-intro" data-t="aboutIntro">VOID is an independent digital exploration platform built around curiosity, knowledge and the possibilities of tomorrow.</p>
+<div class="about-grid">
+<div class="about-box"><div class="number">01 / PURPOSE</div><h3 data-t="purpose">Why VOID exists</h3><p data-t="purposeText">To create a space where technology, science, creativity and ideas meet — making exploration accessible and inspiring.</p></div>
+<div class="about-box"><div class="number">02 / VISION</div><h3 data-t="vision">Beyond the ordinary</h3><p data-t="visionText">We believe that better questions lead to new perspectives. VOID is designed to encourage discovery, not limit it.</p></div>
+<div class="about-box"><div class="number">03 / PRINCIPLES</div><h3 data-t="principles">Open exploration</h3><p data-t="principlesText">Curiosity, clarity, creativity and respect for knowledge guide the experience.</p></div>
+<div class="about-box"><div class="number">04 / NETWORK</div><h3 data-t="network">Part of a wider idea</h3><p data-t="networkText">VOID is part of ONE-NETWORK, a growing collection of independent digital projects, each with its own identity and purpose.</p></div>
+</div>
+</div>
 </main>
-<footer><span>VOID © 2026</span><span>BEYOND THE ORDINARY.</span></footer>
+<footer><span>VOID © 2026</span><span data-t="footer">BEYOND THE ORDINARY — PART OF ONE-NETWORK</span><a href="#howami">HOWAMI ↗</a></footer>
 <script>
 const translations={
-en:{home:"Home",about:"HOWAMI",eyebrow:"A NEW DIGITAL DIMENSION",desc:"Discover what lies beyond the ordinary."},
-ar:{home:"الرئيسية",about:"من نحن",eyebrow:"بُعد رقمي جديد",desc:"اكتشف ما وراء المألوف."},
-ru:{home:"Главная",about:"О нас",eyebrow:"НОВОЕ ЦИФРОВОЕ ИЗМЕРЕНИЕ",desc:"Откройте то, что за пределами обыденного."}
+en:{discover:"DISCOVER",technology:"TECHNOLOGY",science:"SCIENCE",culture:"CULTURE",experiments:"EXPERIMENTS",howami:"HOWAMI",eyebrow:"A SPACE FOR WHAT COMES NEXT",heroText:"A place to explore ideas, discover emerging technologies, question the unknown and look beyond what already exists.",explore:"EXPLORE VOID ↗",about:"ABOUT VOID",start:"START EXPLORING",worlds:"Different worlds.<br>One destination.",worldsText:"Explore the subjects shaping our understanding of the world and the possibilities ahead.",technologyText:"The tools and systems changing tomorrow.",scienceText:"Understanding the universe, one question at a time.",cultureText:"Ideas, creativity and the digital human experience.",experimentsText:"Interactive concepts and curious discoveries.",discoverText:"A starting point for ideas worth exploring.",howamiText:"The story, purpose and principles behind VOID.",question:"QUESTION EVERYTHING",curiosity:"Curiosity has<br>no boundaries.",curiosityText:"The future is not a finished destination. It is an open question. VOID exists for people who want to explore that question through knowledge, creativity and discovery.",learn:"LEARN ABOUT US ↗",discoverIntro:"Follow your curiosity. Explore ideas and connections across different fields.",technologyIntro:"Explore the systems, inventions and digital tools transforming how we live, work and connect.",scienceIntro:"From the smallest particles to the largest structures in the cosmos, science expands what we know.",cultureIntro:"Explore creativity, digital communities, design, media and the ideas shaping modern culture.",experimentsIntro:"A playground for concepts, interactive experiences and unexpected ways to explore.",aboutIntro:"VOID is an independent digital exploration platform built around curiosity, knowledge and the possibilities of tomorrow.",purpose:"Why VOID exists",purposeText:"To create a space where technology, science, creativity and ideas meet — making exploration accessible and inspiring.",vision:"Beyond the ordinary",visionText:"We believe that better questions lead to new perspectives. VOID is designed to encourage discovery, not limit it.",principles:"Open exploration",principlesText:"Curiosity, clarity, creativity and respect for knowledge guide the experience.",network:"Part of a wider idea",networkText:"VOID is part of ONE-NETWORK, a growing collection of independent digital projects, each with its own identity and purpose.",footer:"BEYOND THE ORDINARY — PART OF ONE-NETWORK"},
+ar:{discover:"اكتشف",technology:"التكنولوجيا",science:"العلوم",culture:"الثقافة",experiments:"التجارب",howami:"من نحن",eyebrow:"مساحة لما هو قادم",heroText:"مساحة لاستكشاف الأفكار واكتشاف التقنيات الناشئة والتساؤل حول المجهول والنظر إلى ما وراء الموجود.",explore:"استكشف VOID ↗",about:"عن VOID",start:"ابدأ الاستكشاف",worlds:"عوالم مختلفة.<br>وجهة واحدة.",worldsText:"استكشف المجالات التي تشكل فهمنا للعالم والاحتمالات القادمة.",technologyText:"الأدوات والأنظمة التي تغير المستقبل.",scienceText:"فهم الكون، سؤالًا بعد سؤال.",cultureText:"الأفكار والإبداع والتجربة الإنسانية الرقمية.",experimentsText:"أفكار تفاعلية واكتشافات مثيرة للفضول.",discoverText:"نقطة بداية لأفكار تستحق الاستكشاف.",howamiText:"قصة VOID وهدفها والمبادئ التي تقوم عليها.",question:"تساءل عن كل شيء",curiosity:"الفضول بلا<br>حدود.",curiosityText:"المستقبل ليس وجهة مكتملة، بل سؤال مفتوح. توجد VOID لكل من يريد استكشاف هذا السؤال بالمعرفة والإبداع والاكتشاف.",learn:"اكتشف قصتنا ↗",discoverIntro:"اتبع فضولك واستكشف الأفكار والروابط بين المجالات المختلفة.",technologyIntro:"استكشف الأنظمة والاختراعات والأدوات الرقمية التي تغير طريقة حياتنا وعملنا وتواصلنا.",scienceIntro:"من أصغر الجسيمات إلى أكبر بنى الكون، توسع العلوم حدود معرفتنا.",cultureIntro:"استكشف الإبداع والمجتمعات الرقمية والتصميم والإعلام والأفكار التي تشكل ثقافة العصر.",experimentsIntro:"مساحة للأفكار والتجارب التفاعلية وطرق الاستكشاف غير المتوقعة.",aboutIntro:"VOID منصة رقمية مستقلة للاستكشاف، تقوم على الفضول والمعرفة وإمكانيات الغد.",purpose:"لماذا توجد VOID؟",purposeText:"لإنشاء مساحة تلتقي فيها التكنولوجيا والعلوم والإبداع والأفكار، وجعل الاستكشاف متاحًا وملهمًا.",vision:"ما وراء المألوف",visionText:"نؤمن أن الأسئلة الأفضل تقود إلى وجهات نظر جديدة. صُممت VOID لتشجيع الاكتشاف لا تقييده.",principles:"استكشاف مفتوح",principlesText:"الفضول والوضوح والإبداع واحترام المعرفة هي المبادئ التي توجه التجربة.",network:"جزء من فكرة أكبر",networkText:"VOID جزء من ONE-NETWORK، وهي مجموعة متنامية من المشاريع الرقمية المستقلة، لكل منها هويتها وهدفها الخاص.",footer:"ما وراء المألوف — جزء من ONE-NETWORK"},
+ru:{discover:"ОТКРЫТЬ",technology:"ТЕХНОЛОГИИ",science:"НАУКА",culture:"КУЛЬТУРА",experiments:"ЭКСПЕРИМЕНТЫ",howami:"О НАС",eyebrow:"ПРОСТРАНСТВО БУДУЩЕГО",heroText:"Место для исследования идей, открытия новых технологий, вопросов о неизвестном и выхода за пределы привычного.",explore:"ИССЛЕДОВАТЬ VOID ↗",about:"О ПРОЕКТЕ",start:"НАЧНИТЕ ИССЛЕДОВАТЬ",worlds:"Разные миры.<br>Одна цель.",worldsText:"Исследуйте области, формирующие наше понимание мира и будущих возможностей.",technologyText:"Инструменты и системы, меняющие завтрашний день.",scienceText:"Понимание Вселенной — вопрос за вопросом.",cultureText:"Идеи, творчество и цифровой человеческий опыт.",experimentsText:"Интерактивные концепции и открытия.",discoverText:"Начало пути к идеям, достойным изучения.",howamiText:"История, цель и принципы VOID.",question:"СОМНЕВАЙТЕСЬ ВО ВСЁМ",curiosity:"Любопытство<br>без границ.",curiosityText:"Будущее — не конечная точка, а открытый вопрос. VOID создан для тех, кто хочет исследовать его через знания, творчество и открытия.",learn:"УЗНАТЬ О НАС ↗",discoverIntro:"Следуйте своему любопытству и исследуйте связи между разными областями.",technologyIntro:"Изучайте системы, изобретения и цифровые инструменты, меняющие нашу жизнь и общение.",scienceIntro:"От мельчайших частиц до крупнейших структур космоса — наука расширяет наши знания.",cultureIntro:"Исследуйте творчество, цифровые сообщества, дизайн, медиа и современную культуру.",experimentsIntro:"Пространство для концепций, интерактивного опыта и новых способов исследования.",aboutIntro:"VOID — независимая цифровая платформа для исследований, основанная на любопытстве, знаниях и возможностях будущего.",purpose:"Зачем существует VOID",purposeText:"Создать пространство, где встречаются технологии, наука, творчество и идеи, делая исследования доступными и вдохновляющими.",vision:"За пределами привычного",visionText:"Мы верим, что правильные вопросы открывают новые перспективы. VOID поощряет открытия, а не ограничивает их.",principles:"Свободное исследование",principlesText:"Любопытство, ясность, творчество и уважение к знаниям — основа нашего подхода.",network:"Часть большой идеи",networkText:"VOID входит в ONE-NETWORK — растущую коллекцию независимых цифровых проектов со своей идентичностью и целью.",footer:"ЗА ПРЕДЕЛАМИ ПРИВЫЧНОГО — ЧАСТЬ ONE-NETWORK"}
 };
-let languages=["en","ar","ru"],index=0;
-document.getElementById("lang").onclick=()=>{
-index=(index+1)%3;
-let lang=languages[index],t=translations[lang];
-document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-document.querySelectorAll("[data-i]").forEach(el=>el.textContent=t[el.dataset.i]);
-document.getElementById("lang").textContent=lang.toUpperCase();
+const data={
+technology:[["Artificial Intelligence","How intelligent systems are changing the world."],["Future Interfaces","New ways humans interact with technology."],["Robotics","Machines, automation and intelligent movement."],["Cybersecurity","Understanding safety in a connected world."],["Computing","The foundations of the digital age."],["Future Networks","How global connectivity keeps evolving."]],
+science:[["Space & Cosmos","Exploring galaxies, stars and distant worlds."],["Physics","The rules that shape our universe."],["Biology","The complexity of living systems."],["Earth","Our planet and its changing systems."],["Mathematics","Patterns, logic and the language of nature."],["Research","New questions and scientific discoveries."]],
+culture:[["Digital Art","Creativity in a connected world."],["Design","How thoughtful design shapes experience."],["Digital Society","People, identity and online communities."],["Media","Stories and ideas across new formats."],["Architecture","Spaces, structures and future cities."],["Creative Thinking","New perspectives through imagination."]],
+experiments:[["Idea Lab","A place for unusual questions and concepts."],["Visual Playground","Explore patterns, motion and interaction."],["Logic Room","Small challenges for curious minds."],["Future Scenarios","Imagine possibilities that may shape tomorrow."]]
 };
+const descriptions={en:"Explore this subject and discover new perspectives.",ar:"استكشف هذا المجال واكتشف وجهات نظر جديدة.",ru:"Исследуйте эту тему и откройте новые перспективы."};
+let lang="en";
+function cards(target,items){document.getElementById(target).innerHTML=items.map((x,i)=>`<article class="card"><span class="number">${String(i+1).padStart(2,"0")} / VOID</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div><span class="arrow">↗</span></article>`).join("")}
+function renderCards(){cards("techCards",data.technology);cards("scienceCards",data.science);cards("cultureCards",data.culture);cards("experimentCards",data.experiments);cards("results",[...data.technology,...data.science,...data.culture,...data.experiments])}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(el=>{let v=translations[l][el.dataset.t];if(v)el.innerHTML=v});document.getElementById("lang").textContent=l.toUpperCase();document.getElementById("search").placeholder=l==="ar"?"ابحث عن موضوع...":l==="ru"?"Поиск тем...":"Search topics..."}
+function route(){let id=location.hash.slice(1)||"home";if(!document.getElementById(id))id="home";document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));document.getElementById("nav").classList.remove("open");window.scrollTo(0,0)}
+document.getElementById("lang").onclick=()=>setLang(lang==="en"?"ar":lang==="ar"?"ru":"en");
+document.getElementById("theme").onclick=()=>{let t=document.documentElement.dataset.theme==="light"?"dark":"light";document.documentElement.dataset.theme=t;document.getElementById("theme").textContent=t==="light"?"☾":"☼"};
+document.getElementById("menu").onclick=()=>document.getElementById("nav").classList.toggle("open");
+function search(){let q=document.getElementById("search").value.toLowerCase();let items=[...data.technology,...data.science,...data.culture,...data.experiments].filter(x=>x.join(" ").toLowerCase().includes(q));cards("results",items)}
+document.getElementById("searchBtn").onclick=search;document.getElementById("search").addEventListener("input",search);
+window.addEventListener("hashchange",route);renderCards();setLang("en");route();
 </script>
 </body>
 </html>
